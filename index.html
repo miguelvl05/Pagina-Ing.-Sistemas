@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingeniería de Sistemas – UFPS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rojo:   #B01A22;
+      --rojo-claro: #D42530;
+      --negro:  #0F0F0F;
+      --blanco: #F8F5F0;
+      --gris:   #E8E4DE;
+      --gris-medio: #9A9590;
+      --acento: #FF4D54;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--blanco);
+      color: var(--negro);
+      overflow-x: hidden;
+    }
+
+    /* ───── NAV ───── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      height: 68px;
+      background: rgba(248,245,240,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(176,26,34,0.15);
+    }
+    .nav-logo {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 800; font-size: 1rem; letter-spacing: .04em;
+      color: var(--rojo);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo span { color: var(--negro); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-family: 'DM Sans', sans-serif;
+      font-size: .875rem; font-weight: 500;
+      color: var(--negro); text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--rojo); }
+    .nav-cta {
+      background: var(--rojo); color: #fff !important;
+      padding: 9px 22px; border-radius: 4px;
+      font-weight: 600 !important; font-size: .85rem !important;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--rojo-claro) !important; color: #fff !important; }
+
+    /* ───── HERO ───── */
+    #inicio {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+      padding: 0 0 0 8vw;
+      background: var(--negro);
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 80% 50%, rgba(176,26,34,.35), transparent),
+        radial-gradient(ellipse 40% 80% at 10% 90%, rgba(176,26,34,.12), transparent);
+    }
+    /* grid decorativo */
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content { position: relative; z-index: 1; padding: 120px 0 80px; }
+    .hero-badge {
+      display: inline-block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--rojo-claro); border: 1px solid var(--rojo-claro);
+      padding: 5px 14px; border-radius: 2px; margin-bottom: 24px;
+    }
+    .hero-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 800; line-height: 1.08;
+      color: #fff; margin-bottom: 24px;
+    }
+    .hero-title em { color: var(--rojo-claro); font-style: normal; }
+    .hero-desc {
+      font-size: 1.05rem; line-height: 1.7; color: rgba(255,255,255,.65);
+      max-width: 480px; margin-bottom: 40px;
+    }
+    .hero-stats {
+      display: flex; gap: 40px; margin-bottom: 48px;
+    }
+    .hero-stat-num {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 2.2rem; font-weight: 800; color: #fff; display: block;
+    }
+    .hero-stat-lbl {
+      font-size: .78rem; color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: .08em;
+    }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block;
+      background: var(--rojo); color: #fff;
+      font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 1rem;
+      padding: 16px 36px; border-radius: 4px; text-decoration: none;
+      transition: transform .18s, background .18s;
+      box-shadow: 0 8px 32px rgba(176,26,34,.45);
+    }
+    .btn-primary:hover { background: var(--rojo-claro); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-block;
+      border: 1.5px solid rgba(255,255,255,.3); color: #fff;
+      font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 1rem;
+      padding: 15px 32px; border-radius: 4px; text-decoration: none;
+      transition: border-color .18s, background .18s;
+    }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,.06); }
+    .hero-visual {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; justify-content: flex-end;
+      height: 100%;
+    }
+    .hero-code-block {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px;
+      padding: 32px; width: 400px;
+      font-family: 'Courier New', monospace; font-size: .82rem;
+      color: rgba(255,255,255,.7); line-height: 1.8;
+      margin-right: 6vw;
+    }
+    .code-comment { color: rgba(176,26,34,.8); }
+    .code-kw { color: #569cd6; }
+    .code-str { color: #ce9178; }
+    .code-fn { color: #dcdcaa; }
+
+    /* ───── SECCIÓN GENÉRICA ───── */
+    section { padding: 100px 8vw; }
+    .section-label {
+      font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--rojo); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 800; line-height: 1.15;
+      color: var(--negro); margin-bottom: 20px;
+    }
+    .section-sub {
+      font-size: 1.05rem; color: #555; max-width: 600px; line-height: 1.7;
+    }
+
+    /* ───── SOBRE ───── */
+    #sobre { background: var(--blanco); }
+    .sobre-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 60px;
+    }
+    .sobre-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .sobre-card {
+      background: var(--gris);
+      border-radius: 10px; padding: 28px 24px;
+      border-left: 3px solid var(--rojo);
+      transition: transform .2s;
+    }
+    .sobre-card:hover { transform: translateY(-3px); }
+    .sobre-card-num {
+      font-family: 'DM Sans', sans-serif; font-size: 1.9rem; font-weight: 800;
+      color: var(--rojo); display: block; margin-bottom: 6px;
+    }
+    .sobre-card-txt { font-size: .88rem; color: #555; line-height: 1.5; }
+
+    /* ───── PENSUM / ÁREAS ───── */
+    #pensum { background: var(--negro); }
+    #pensum .section-title,
+    #pensum .section-sub { color: #fff; }
+    #pensum .section-sub { color: rgba(255,255,255,.55); }
+    .pensum-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px; margin-top: 56px;
+    }
+    .pensum-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px; padding: 28px 24px;
+      transition: border-color .2s, transform .2s;
+      cursor: default;
+    }
+    .pensum-card:hover { border-color: var(--rojo-claro); transform: translateY(-4px); }
+    .pensum-icon { font-size: 2rem; margin-bottom: 14px; }
+    .pensum-card h3 {
+      font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 700; color: #fff;
+      margin-bottom: 10px;
+    }
+    .pensum-card p { font-size: .84rem; color: rgba(255,255,255,.5); line-height: 1.6; }
+    .pensum-card ul {
+      margin-top: 10px; padding-left: 16px;
+      font-size: .82rem; color: rgba(255,255,255,.4); line-height: 1.8;
+    }
+
+    /* ───── ELECTIVAS ───── */
+    #electivas { background: var(--gris); }
+    .electivas-cols {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 56px;
+    }
+    .electivas-group h3 {
+      font-family: 'DM Sans', sans-serif; font-size: 1.1rem; font-weight: 700;
+      color: var(--negro); border-bottom: 2px solid var(--rojo); padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .electivas-list {
+      display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    .electiva-tag {
+      background: #fff; border: 1px solid #ddd;
+      border-radius: 4px; padding: 7px 14px;
+      font-size: .8rem; font-weight: 500; color: #333;
+      transition: border-color .15s, background .15s;
+    }
+    .electiva-tag:hover { border-color: var(--rojo); background: var(--rojo); color: #fff; }
+
+    /* ───── SEMILLEROS ───── */
+    #semilleros { background: var(--blanco); }
+    .semilleros-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px; margin-top: 56px;
+    }
+    .semillero-card {
+      background: var(--blanco);
+      border: 1px solid var(--gris);
+      border-radius: 12px; padding: 30px 26px;
+      transition: box-shadow .2s, transform .2s;
+      position: relative; overflow: hidden;
+    }
+    .semillero-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--rojo);
+    }
+    .semillero-card:hover { box-shadow: 0 16px 48px rgba(0,0,0,.1); transform: translateY(-4px); }
+    .semillero-icon { font-size: 2.2rem; margin-bottom: 14px; }
+    .semillero-card h3 {
+      font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 700;
+      color: var(--negro); margin-bottom: 8px;
+    }
+    .semillero-card p { font-size: .84rem; color: #666; line-height: 1.6; }
+
+    /* ───── PERFIL ───── */
+    #perfil { background: var(--negro); }
+    #perfil .section-title { color: #fff; }
+    #perfil .section-sub { color: rgba(255,255,255,.55); }
+    .perfil-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 60px;
+    }
+    .perfil-col h3 {
+      font-family: 'DM Sans', sans-serif; font-size: 1.1rem; font-weight: 700;
+      color: var(--rojo-claro); margin-bottom: 24px;
+    }
+    .perfil-item {
+      display: flex; gap: 14px; align-items: flex-start; margin-bottom: 18px;
+    }
+    .perfil-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--rojo-claro);
+      flex-shrink: 0; margin-top: 6px;
+    }
+    .perfil-item p { font-size: .9rem; color: rgba(255,255,255,.65); line-height: 1.6; }
+
+    /* ───── INFRAESTRUCTURA ───── */
+    #infra { background: var(--gris); }
+    .infra-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px; margin-top: 56px;
+    }
+    .infra-card {
+      background: #fff; border-radius: 10px; padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 2px 16px rgba(0,0,0,.06);
+      transition: transform .2s;
+    }
+    .infra-card:hover { transform: translateY(-3px); }
+    .infra-card .icon { font-size: 2.4rem; margin-bottom: 12px; }
+    .infra-card h3 {
+      font-family: 'DM Sans', sans-serif; font-size: .95rem; font-weight: 700;
+      color: var(--negro); margin-bottom: 8px;
+    }
+    .infra-card p { font-size: .82rem; color: #666; line-height: 1.5; }
+
+    /* ───── CTA FINAL ───── */
+    #inscripcion {
+      background: var(--rojo);
+      text-align: center;
+      padding: 100px 8vw;
+    }
+    #inscripcion .section-title { color: #fff; }
+    #inscripcion .section-sub { color: rgba(255,255,255,.8); max-width: 600px; margin: 0 auto 48px; }
+    .cta-btn-big {
+      display: inline-block;
+      background: #fff; color: var(--rojo);
+      font-family: 'DM Sans ', sans-serif; font-weight: 800; font-size: 1.15rem;
+      padding: 20px 56px; border-radius: 6px; text-decoration: none;
+      box-shadow: 0 12px 40px rgba(0,0,0,.25);
+      transition: transform .18s, box-shadow .18s;
+    }
+    .cta-btn-big:hover { transform: translateY(-3px); box-shadow: 0 20px 56px rgba(0,0,0,.3); }
+
+    /* ───── FOOTER ───── */
+    footer {
+      background: var(--negro); color: rgba(255,255,255,.4);
+      font-size: .82rem; text-align: center;
+      padding: 32px 8vw;
+      border-top: 1px solid rgba(255,255,255,.07);
+    }
+    footer a { color: var(--rojo-claro); text-decoration: none; }
+
+    /* ───── DIVIDER ───── */
+    .divider { width: 56px; height: 3px; background: var(--rojo); margin: 20px 0 40px; }
+
+    /* ───── SCROLL ANIMATIONS ───── */
+    .fade-in {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ───── MOBILE ───── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      #inicio { grid-template-columns: 1fr; padding: 0 6vw; }
+      .hero-visual { display: none; }
+      .hero-content { padding: 110px 0 60px; }
+      .sobre-grid, .electivas-cols, .perfil-grid { grid-template-columns: 1fr; }
+      section { padding: 72px 6vw; }
+    }
+  </style>
+</head>
+<body>
+
+  
+<nav>
+  <a class="nav-logo" href="#inicio">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <rect width="28" height="28" rx="4" fill="#B01A22"/>
+      <text x="5" y="21" font-family="serif" font-size="16" font-weight="bold" fill="white">IS</text>
+    </svg>
+    ING. SISTEMAS <span>&nbsp;/ UFPS</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#sobre">El Programa</a></li>
+    <li><a href="#pensum">Áreas</a></li>
+    <li><a href="#electivas">Electivas</a></li>
+    <li><a href="#semilleros">Semilleros</a></li>
+    <li><a href="#perfil">Perfil</a></li>
+    <li><a href="#infra">Recursos</a></li>
+    <li><a href="https://inscripciones.ufps.edu.co/" target="_blank" class="nav-cta">Inscríbete</a></li>
+  </ul>
+</nav>
+
+
+<section id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <span class="hero-badge">Universidad Francisco de Paula Santander</span>
+    <h1 class="hero-title">
+      Forma el futuro<br>con <em>código,</em><br>datos y liderazgo.
+    </h1>
+    <p class="hero-desc">
+      Ingeniería de Sistemas UFPS — Acreditada en Alta Calidad por el MEN.
+      10 semestres de formación técnica, investigativa y humana para transformar el mundo digital.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <span class="hero-stat-num">164</span>
+        <span class="hero-stat-lbl">Créditos</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">10</span>
+        <span class="hero-stat-lbl">Semestres</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">38+</span>
+        <span class="hero-stat-lbl">Años de historia</span>
+      </div>
+    </div>
+    <div class="hero-buttons">
+      <a href="https://inscripciones.ufps.edu.co/" target="_blank" class="btn-primary">🎓 Quiero ser parte del programa</a>
+      <a href="#sobre" class="btn-outline">Conocer más</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-code-block">
+      <span class="code-comment">// Ingeniería de Sistemas UFPS</span><br>
+      <span class="code-kw">class</span> <span class="code-fn">Ingeniero</span> {<br>
+      &nbsp;&nbsp;habilidades = [<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-str">"Desarrollo Software"</span>,<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-str">"Redes & Seguridad"</span>,<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-str">"Bases de Datos"</span>,<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-str">"Inteligencia Artificial"</span><br>
+      &nbsp;&nbsp;];<br><br>
+      &nbsp;&nbsp;<span class="code-fn">transformar</span>(problema) {<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-kw">return</span> solución_innovadora;<br>
+      &nbsp;&nbsp;}<br>
+      }<br><br>
+      <span class="code-comment">// 164 créditos · 10 semestres</span><br>
+      <span class="code-comment">// Acreditación Alta Calidad ✓</span>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────── SOBRE EL PROGRAMA ──────────── -->
+<section id="sobre">
+  <div class="fade-in">
+    <p class="section-label">El Programa</p>
+    <h2 class="section-title">Una carrera diseñada<br>para el mundo real</h2>
+    <div class="divider"></div>
+    <p class="section-sub">
+      Desde 1985, la UFPS forma ingenieros de sistemas competentes en gestión y desarrollo de software, capaces de liderar proyectos tecnológicos con ética, innovación y compromiso social.
+    </p>
+  </div>
+  <div class="sobre-grid fade-in">
+    <div>
+      <p style="font-size:1.05rem; line-height:1.8; color:#444; margin-bottom:24px;">
+        El programa está diseñado con una estructura curricular flexible que integra <strong>ciencias básicas, ingeniería aplicada y formación humana</strong>. Aprenderás a construir soluciones reales usando las mejores prácticas de la industria.
+      </p>
+      <p style="font-size:1.05rem; line-height:1.8; color:#444;">
+        Con <strong>Acreditación de Alta Calidad</strong> renovada en 2024 por 8 años (Resolución 4911), el programa garantiza estándares nacionales e internacionales de excelencia educativa.
+      </p>
+    </div>
+    <div class="sobre-cards">
+      <div class="sobre-card">
+        <span class="sobre-card-num">164</span>
+        <span class="sobre-card-txt">Créditos académicos distribuidos en 10 semestres</span>
+      </div>
+      <div class="sobre-card">
+        <span class="sobre-card-num">38+</span>
+        <span class="sobre-card-txt">Años formando ingenieros líderes en la región</span>
+      </div>
+      <div class="sobre-card">
+        <span class="sobre-card-num">8</span>
+        <span class="sobre-card-txt">Semilleros de investigación activos</span>
+      </div>
+      <div class="sobre-card">
+        <span class="sobre-card-num">$459K</span>
+        <span class="sobre-card-txt">Matrícula promedio semestral (universidad pública)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────── ÁREAS DEL PENSUM ──────────── -->
+<section id="pensum">
+  <div class="fade-in">
+    <p class="section-label" style="color:var(--rojo-claro)">Plan de Estudios</p>
+    <h2 class="section-title">Lo que aprenderás</h2>
+    <div class="divider"></div>
+    <p class="section-sub">
+      El pensum cubre cuatro grandes áreas de formación, desde los fundamentos matemáticos hasta la práctica profesional.
+    </p>
+  </div>
+  <div class="pensum-grid fade-in">
+    <div class="pensum-card">
+      <div class="pensum-icon">📐</div>
+      <h3>Ciencias Básicas</h3>
+      <p>Fundamentos sólidos para toda tu carrera.</p>
+      <ul>
+        <li>Cálculo Diferencial, Integral y Vectorial</li>
+        <li>Álgebra Lineal</li>
+        <li>Ecuaciones Diferenciales</li>
+        <li>Física Mecánica y Electromagnética</li>
+        <li>Matemáticas Discretas</li>
+      </ul>
+    </div>
+    <div class="pensum-card">
+      <div class="pensum-icon">⚙️</div>
+      <h3>Ciencias Básicas de Ingeniería</h3>
+      <p>Razonamiento cuantitativo aplicado a la tecnología.</p>
+      <ul>
+        <li>Probabilidad y Estadística</li>
+        <li>Análisis Numérico</li>
+        <li>Investigación de Operaciones</li>
+        <li>Electrónica</li>
+      </ul>
+    </div>
+    <div class="pensum-card">
+      <div class="pensum-icon">💻</div>
+      <h3>Ingeniería Aplicada</h3>
+      <p>El núcleo técnico del programa.</p>
+      <ul>
+        <li>Programación (OOP I y II)</li>
+        <li>Estructuras de Datos</li>
+        <li>Bases de Datos</li>
+        <li>Ingeniería de Software</li>
+        <li>Sistemas Operativos & Redes</li>
+        <li>Arquitectura de Computadores</li>
+        <li>Programación Web</li>
+      </ul>
+    </div>
+    <div class="pensum-card">
+      <div class="pensum-icon">🚀</div>
+      <h3>Especialización Profesional</h3>
+      <p>Proyección hacia el mercado laboral.</p>
+      <ul>
+        <li>Arquitectura de Software</li>
+        <li>Análisis y Diseño de Sistemas</li>
+        <li>Gestión de Proyectos TI</li>
+        <li>Formulación y Evaluación de Proyectos</li>
+        <li>Gestión de TIC</li>
+      </ul>
+    </div>
+    <div class="pensum-card">
+      <div class="pensum-icon">🔬</div>
+      <h3>Investigación Formativa</h3>
+      <p>Desarrolla mentalidad científica desde el inicio.</p>
+      <ul>
+        <li>Seminario de Investigación I, II y III</li>
+        <li>Seminario Integrador I, II y III</li>
+        <li>Semilleros de Investigación</li>
+      </ul>
+    </div>
+    <div class="pensum-card">
+      <div class="pensum-icon">🌱</div>
+      <h3>Formación Complementaria</h3>
+      <p>Ciudadanía, ética y habilidades blandas.</p>
+      <ul>
+        <li>Comunicación I y II</li>
+        <li>Ética Profesional</li>
+        <li>Constitución y Civismo</li>
+        <li>Electivas Socio-humanísticas</li>
+      </ul>
+    </div>
+    <div class="pensum-card">
+      <div class="pensum-icon">🏢</div>
+      <h3>Práctica Profesional</h3>
+      <p>Aplica todo lo aprendido en empresas reales.</p>
+      <ul>
+        <li>Práctica en Sistemas (6 créditos)</li>
+        <li>Convenios con empresas regionales</li>
+        <li>Proyecto de Grado (8 créditos)</li>
+      </ul>
+    </div>
+    <div class="pensum-card">
+      <div class="pensum-icon">🌐</div>
+      <h3>Internacionalización</h3>
+      <p>Perspectiva global en tu formación.</p>
+      <ul>
+        <li>Alineado con estándares ACM/IEEE</li>
+        <li>Convenios con universidades extranjeras</li>
+        <li>Movilidad estudiantil y docente</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────── ELECTIVAS ──────────── -->
+<section id="electivas">
+  <div class="fade-in">
+    <p class="section-label">Personaliza tu carrera</p>
+    <h2 class="section-title">Elige tu área de especialización</h2>
+    <div class="divider"></div>
+    <p class="section-sub">
+      A partir del 6.º semestre puedes elegir entre electivas profesionales para profundizar en el área que más te apasiona, y desde 2.º semestre también puedes optar por electivas socio-humanísticas.
+    </p>
+  </div>
+  <div class="electivas-cols fade-in">
+    <div class="electivas-group">
+      <h3>🎯 Electivas Profesionales</h3>
+      <div class="electivas-list">
+        <span class="electiva-tag">Inteligencia Artificial</span>
+        <span class="electiva-tag">Seguridad Informática</span>
+        <span class="electiva-tag">Redes Inalámbricas</span>
+        <span class="electiva-tag">Redes Convergentes</span>
+        <span class="electiva-tag">Desarrollo Aplicaciones Web</span>
+        <span class="electiva-tag">Aplicaciones Móviles</span>
+        <span class="electiva-tag">Robótica</span>
+        <span class="electiva-tag">Microprocesadores</span>
+        <span class="electiva-tag">Bases de Datos Avanzadas</span>
+        <span class="electiva-tag">DataWarehousing</span>
+        <span class="electiva-tag">Tratamiento de Imágenes</span>
+        <span class="electiva-tag">Teoría de Grafos</span>
+        <span class="electiva-tag">Arquitectura Orientada a Servicios</span>
+        <span class="electiva-tag">Auditoría de Sistemas</span>
+        <span class="electiva-tag">Recuperación de la Información</span>
+        <span class="electiva-tag">Ingeniería Ontológica</span>
+        <span class="electiva-tag">Administración SO de Red</span>
+        <span class="electiva-tag">Informática Educativa</span>
+        <span class="electiva-tag">Sistemas de Información</span>
+        <span class="electiva-tag">Contratación de Proyectos</span>
+      </div>
+    </div>
+    <div class="electivas-group">
+      <h3>🤝 Electivas Socio-humanísticas</h3>
+      <div class="electivas-list">
+        <span class="electiva-tag">Psicología</span>
+        <span class="electiva-tag">Psicología Industrial</span>
+        <span class="electiva-tag">Relaciones Humanas</span>
+        <span class="electiva-tag">Nuevas Tecnologías y Sociedad</span>
+        <span class="electiva-tag">Problemas Sociales en la Frontera</span>
+        <span class="electiva-tag">Proyecto Social Ing. de Sistemas</span>
+      </div>
+      <div style="margin-top:32px; background:#fff; border-radius:10px; padding:24px; border-left: 3px solid var(--rojo);">
+        <p style="font-size:.9rem; color:#444; line-height:1.7;">
+          <strong>6 electivas profesionales</strong> a lo largo de la carrera te permiten construir un perfil especializado en el área que más te apasiona: desarrollo, seguridad, datos, redes o inteligencia artificial.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────── SEMILLEROS ──────────── -->
+<section id="semilleros">
+  <div class="fade-in">
+    <p class="section-label">Investigación</p>
+    <h2 class="section-title">Semilleros de Investigación</h2>
+    <div class="divider"></div>
+    <p class="section-sub">
+      Desde primer semestre puedes hacer parte de los semilleros del programa. Desarrolla proyectos reales, presenta ponencias y conéctate con la comunidad científica nacional e internacional.
+    </p>
+  </div>
+  <div class="semilleros-grid fade-in">
+    <div class="semillero-card">
+      <div class="semillero-icon">🤖</div>
+      <h3>SIA – Inteligencia Artificial</h3>
+      <p>Sistemas complejos y computación inteligente. Machine learning, redes neuronales y automatización.</p>
+    </div>
+    <div class="semillero-card">
+      <div class="semillero-icon">🌐</div>
+      <h3>SIAWEB – Aplicaciones Web</h3>
+      <p>Desarrollo y gestión de proyectos web modernos. Frameworks, APIs y arquitecturas escalables.</p>
+    </div>
+    <div class="semillero-card">
+      <div class="semillero-icon">📱</div>
+      <h3>SIDSMOVIL – Software Móvil</h3>
+      <p>Ingeniería de software para dispositivos móviles. iOS, Android, automatización y movilidad.</p>
+    </div>
+    <div class="semillero-card">
+      <div class="semillero-icon">🐧</div>
+      <h3>SILUX – Software Libre</h3>
+      <p>Open Source, Cloud, Big Data, IoT, contenedores Docker y programación competitiva.</p>
+    </div>
+    <div class="semillero-card">
+      <div class="semillero-icon">🎮</div>
+      <h3>VIRAL – Videojuegos y Realidad Virtual</h3>
+      <p>Diseño y desarrollo de videojuegos y experiencias de realidad virtual y aumentada.</p>
+    </div>
+    <div class="semillero-card">
+      <div class="semillero-icon">🔒</div>
+      <h3>SIENSI – Seguridad Informática</h3>
+      <p>Legislación, estándares y seguridad en redes. Ciberseguridad aplicada a entornos reales.</p>
+    </div>
+    <div class="semillero-card">
+      <div class="semillero-icon">📊</div>
+      <h3>DataScience</h3>
+      <p>Ciencia de datos, minería de información, análisis estadístico y visualización de datos.</p>
+    </div>
+    <div class="semillero-card">
+      <div class="semillero-icon">🌐</div>
+      <h3>SIREDSE – Redes y Seguridad</h3>
+      <p>Administración de redes TCP/IP, protocolos, diseño e implementación de infraestructura segura.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────── PERFIL ──────────── -->
+<section id="perfil">
+  <div class="fade-in">
+    <p class="section-label" style="color:var(--rojo-claro)">¿Eres el candidato ideal?</p>
+    <h2 class="section-title">Perfil de Ingreso y Egreso</h2>
+    <div class="divider"></div>
+    <p class="section-sub">
+      No necesitas saber programar para entrar. Solo necesitas curiosidad, lógica y ganas de transformar el mundo con tecnología.
+    </p>
+  </div>
+  <div class="perfil-grid fade-in">
+    <div class="perfil-col">
+      <h3>✅ Perfil de Ingreso — lo que buscamos</h3>
+      <div class="perfil-item"><div class="perfil-dot"></div><p>Afinidad con las matemáticas y el razonamiento lógico</p></div>
+      <div class="perfil-item"><div class="perfil-dot"></div><p>Curiosidad por la tecnología y cómo funcionan los sistemas</p></div>
+      <div class="perfil-item"><div class="perfil-dot"></div><p>Capacidad de análisis y resolución de problemas</p></div>
+      <div class="perfil-item"><div class="perfil-dot"></div><p>Interés en innovar y crear soluciones digitales</p></div>
+      <div class="perfil-item"><div class="perfil-dot"></div><p>Habilidades comunicativas y trabajo en equipo</p></div>
+      <div class="perfil-item"><div class="perfil-dot"></div><p>Inglés básico-intermedio (se fortalece durante la carrera)</p></div>
+    </div>
+    <div class="perfil-col">
+      <h3>🎓 Perfil de Egreso — en lo que te convertirás</h3>
+      <div class="perfil-item"><div class="perfil-dot"></div><p>Gestor y desarrollador de software para empresas de todo sector</p></div>
+      <div class="perfil-item"><div class="perfil-dot"></div><p>Especialista en arquitectura tecnológica y gestión de proyectos TI</p></div>
+      <div class="perfil-item"><div class="perfil-dot"></div><p>Profesional capaz de liderar equipos interdisciplinarios</p></div>
+      <div class="perfil-item"><div class="perfil-dot"></div><p>Investigador aplicado en áreas de computación e informática</p></div>
+      <div class="perfil-item"><div class="perfil-dot"></div><p>Emprendedor tecnológico con visión de impacto social</p></div>
+      <div class="perfil-item"><div class="perfil-dot"></div><p>Profesional ético, responsable y comprometido con la región</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────── INFRAESTRUCTURA ──────────── -->
+<section id="infra">
+  <div class="fade-in">
+    <p class="section-label">Instalaciones</p>
+    <h2 class="section-title">Infraestructura de primer nivel</h2>
+    <div class="divider"></div>
+    <p class="section-sub">
+      Aprenderás en laboratorios especializados con equipos actualizados, acceso a bases de datos científicas y las herramientas que usa la industria.
+    </p>
+  </div>
+  <div class="infra-grid fade-in">
+    <div class="infra-card">
+      <div class="icon">💻</div>
+      <h3>6 Salas de Cómputo</h3>
+      <p>Más de 130 equipos Dell, HP y Lenovo con software especializado y acceso a internet.</p>
+    </div>
+    <div class="infra-card">
+      <div class="icon">🌐</div>
+      <h3>2 Laboratorios de Redes</h3>
+      <p>Academia CISCO, switches, routers y cableado estructurado para prácticas reales.</p>
+    </div>
+    <div class="infra-card">
+      <div class="icon">📱</div>
+      <h3>Lab. Desarrollo Móvil</h3>
+      <p>Computadores Mac y PC, tabletas, emuladores iOS y Android, lectores RFID.</p>
+    </div>
+    <div class="infra-card">
+      <div class="icon">🎬</div>
+      <h3>Producción Digital</h3>
+      <p>Estudio de grabación y postproducción de video con cámaras Blackmagic y software DaVinci.</p>
+    </div>
+    <div class="infra-card">
+      <div class="icon">🖨️</div>
+      <h3>FAB-LAB</h3>
+      <p>Impresión 3D, corte láser, área IoT, realidad virtual, drones y zona de coworking.</p>
+    </div>
+    <div class="infra-card">
+      <div class="icon">🔬</div>
+      <h3>Sala de Innovación</h3>
+      <p>Exclusiva para semilleros y grupos de investigación GIDIS y GIA.</p>
+    </div>
+    <div class="infra-card">
+      <div class="icon">📚</div>
+      <h3>Bases de Datos Científicas</h3>
+      <p>ACM, ProQuest, ScienceDirect, SCOPUS, Emerald e inversión en bibliografía especializada.</p>
+    </div>
+    <div class="infra-card">
+      <div class="icon">☁️</div>
+      <h3>Infraestructura Cloud</h3>
+      <p>Servidores HP G7 y G9, 20 TB de almacenamiento, VMWare y backup en la nube con ETB.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────── CTA FINAL ──────────── -->
+<section id="inscripcion">
+  <div class="fade-in">
+    <h2 class="section-title">¿Listo para cambiar el mundo<br>con tecnología?</h2>
+    <p class="section-sub">
+      Únete a la carrera de Ingeniería de Sistemas de la UFPS. Acceso semestral, universidad pública y matrícula accesible. Tu futuro digital empieza aquí.
+    </p>
+    <a href="https://admisiones.ufps.edu.co" target="_blank" class="cta-btn-big">
+      🎓 Quiero ser parte del programa
+    </a>
+    <p style="margin-top:24px; font-size:.85rem; color:rgba(255,255,255,.6);">
+      También puedes visitar <a href="http://ingsistemas.ufps.edu.co/" target="_blank" style="color:#fff; font-weight:600;">ingsistemas.ufps.edu.co</a> para más información.
+    </p>
+  </div>
+</section>
+
+<!-- ──────────── FOOTER ──────────── -->
+<footer>
+  <p>© 2025 Programa de Ingeniería de Sistemas — Universidad Francisco de Paula Santander, Cúcuta, Colombia.</p>
+  <p style="margin-top:6px;">Código SNIES: 856 · <a href="http://ingsistemas.ufps.edu.co/" target="_blank">ingsistemas.ufps.edu.co</a></p>
+</footer>
+
+<script>
+  // Scroll-triggered fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Stagger children inside fade-in containers
+  document.querySelectorAll('.pensum-grid, .semilleros-grid, .infra-grid, .sobre-cards').forEach(grid => {
+    [...grid.children].forEach((child, i) => {
+      child.style.transitionDelay = `${i * 0.07}s`;
+      child.classList.add('fade-in');
+      observer.observe(child);
+    });
+  });
+</script>
+</body>
+</html>
